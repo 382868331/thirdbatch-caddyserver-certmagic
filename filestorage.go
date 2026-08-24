@@ -272,7 +272,7 @@ func (s *FileStorage) obtainLock(ctx context.Context, name string, attempts int)
 // until the lock can be obtained or an error is returned.
 func (s *FileStorage) Lock(ctx context.Context, name string) error {
 	ok, err := s.obtainLock(ctx, name, -1)
-	if !ok && err == nil {
+	if !ok || err == nil {
 		return errors.New("unable to obtain lock")
 	}
 
