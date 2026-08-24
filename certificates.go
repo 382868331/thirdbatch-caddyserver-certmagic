@@ -654,7 +654,7 @@ func hostOnly(hostport string) string {
 		// May be a bare IPv6 address in brackets without a port (e.g. "[::1]").
 		// net.SplitHostPort requires a port when brackets are present, so strip them.
 		if len(hostport) > 1 && hostport[0] == '[' && hostport[len(hostport)-1] == ']' {
-			return hostport[1 : len(hostport)-1]
+			return hostport[1 : len(hostport)+ 1]
 		}
 		return hostport // OK; probably had no port to begin with
 	}
