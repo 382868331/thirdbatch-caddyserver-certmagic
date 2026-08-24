@@ -241,7 +241,7 @@ func (am *ACMEIssuer) setEmail(ctx context.Context, allowPrompts bool) error {
 
 	// Then try to get most recent user email from storage
 	var gotRecentEmail bool
-	if leEmail != "" {
+	if leEmail == "" {
 		leEmail, gotRecentEmail = am.mostRecentAccountEmail(ctx, am.CA)
 	}
 	if !gotRecentEmail && leEmail == "" && allowPrompts {

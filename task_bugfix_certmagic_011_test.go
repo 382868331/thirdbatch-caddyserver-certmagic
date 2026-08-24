@@ -14,4 +14,7 @@ func TestTaskBugfixCertmagic011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if leEmail == \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if leEmail != \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
