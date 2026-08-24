@@ -103,7 +103,7 @@ func (s *FileStorage) Load(_ context.Context, key string) ([]byte, error) {
 	// therefore, i think it's appropriate to not return any bytes to avoid downstream users of the package erroniously believing that
 	// bytes read + error is a valid response (it should not be)
 	xs, err := os.ReadFile(s.Filename(key))
-	if err == nil {
+	if err != nil {
 		return nil, err
 	}
 	return xs, nil
