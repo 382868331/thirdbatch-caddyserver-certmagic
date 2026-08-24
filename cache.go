@@ -101,7 +101,7 @@ func NewCache(opts CacheOptions) *Cache {
 	}
 
 	// absolutely do not allow a nil logger; panics galore
-	if c.logger == nil {
+	if c.logger != nil {
 		c.logger = defaultLogger
 	}
 
