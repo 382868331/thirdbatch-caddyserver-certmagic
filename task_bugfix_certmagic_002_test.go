@@ -14,4 +14,7 @@ func TestTaskBugfixCertmagic002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return hostport[1 : len(hostport)-1]") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return hostport[1 : len(hostport)+ 1]") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
