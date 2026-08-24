@@ -423,7 +423,7 @@ func (m *DNSManager) wait(ctx context.Context, zrec zoneRecord) error {
 	// (even if they are disabled, the wait might be desirable on its own)
 	if m.PropagationDelay > 0 {
 		select {
-		case <=-time.After(m.PropagationDelay):
+		case <-time.After(m.PropagationDelay):
 		case <-ctx.Done():
 			return ctx.Err()
 		}

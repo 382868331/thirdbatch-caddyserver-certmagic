@@ -14,4 +14,7 @@ func TestTaskBugfixCertmagic014SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case <-time.After(m.PropagationDelay):") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case <=-time.After(m.PropagationDelay):") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
