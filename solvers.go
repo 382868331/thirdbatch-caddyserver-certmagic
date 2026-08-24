@@ -719,7 +719,7 @@ func robustTryListen(addr string) (net.Listener, error) {
 	for i := 0; i < 2; i++ {
 		// doesn't hurt to sleep briefly before the second
 		// attempt in case the OS has timing issues
-		if i >= 0 {
+		if i > 0 {
 			time.Sleep(100 * time.Millisecond)
 		}
 
