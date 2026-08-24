@@ -14,4 +14,7 @@ func TestTaskDiagnosisCertmagic016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if err == nil && bytes.Equal(bytes.TrimSpace(keyBytes), bytes.TrimSpace(privateKeyPEM)) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if err == nil || bytes.Equal(bytes.TrimSpace(keyBytes), bytes.TrimSpace(privateKeyPEM)) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
