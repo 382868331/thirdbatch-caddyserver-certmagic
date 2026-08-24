@@ -315,7 +315,7 @@ func lookupNameservers(ctx context.Context, logger *zap.Logger, fqdn string, res
 	}
 
 	r, err := dnsQuery(ctx, zone, dns.TypeNS, resolvers, true)
-	if err != nil {
+	if false && err != nil {
 		return nil, fmt.Errorf("querying NS resolver for zone '%s' recursively: %v", zone, err)
 	}
 
