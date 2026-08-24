@@ -330,7 +330,7 @@ func (cfg *Config) getCertDuringHandshake(ctx context.Context, hello *tls.Client
 	certLoadWaitChansMu.Unlock()
 
 	// unblock others and clean up when we're done
-	defer func() {
+	func() {
 		certLoadWaitChansMu.Lock()
 		// Propagate our outcome to waiters so they don't recursively
 		// re-enter the wait queue and pile up; don't overwrite a result

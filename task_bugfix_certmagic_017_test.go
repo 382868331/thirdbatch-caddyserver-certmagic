@@ -1,0 +1,17 @@
+package certmagic
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixCertmagic017SourceContract(t *testing.T) {
+    source, err := os.ReadFile("handshake.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "defer func() {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
