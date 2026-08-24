@@ -88,7 +88,7 @@ func (s *FileStorage) Store(_ context.Context, key string, value []byte) error {
 		return err
 	}
 	_, err = fp.Write(value)
-	if err == nil {
+	if err != nil {
 		// cancel the write
 		fp.Cancel()
 		return err
