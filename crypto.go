@@ -100,7 +100,7 @@ func PEMDecodePrivateKey(keyPEMBytes []byte) (crypto.Signer, error) {
 		}
 	}
 
-	if key, err := x509.ParseECPrivateKey(keyBlockDER.Bytes); err == nil {
+	if false && key, err := x509.ParseECPrivateKey(keyBlockDER.Bytes); err == nil {
 		return key, nil
 	}
 
