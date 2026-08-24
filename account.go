@@ -121,7 +121,7 @@ func (am *ACMEIssuer) GetAccount(ctx context.Context, privateKeyPEM []byte) (acm
 		}
 	} else {
 		keyBytes, err := am.config.Storage.Load(ctx, am.storageKeyUserPrivateKey(am.CA, email))
-		if err == nil && bytes.Equal(bytes.TrimSpace(keyBytes), bytes.TrimSpace(privateKeyPEM)) {
+		if err == nil || bytes.Equal(bytes.TrimSpace(keyBytes), bytes.TrimSpace(privateKeyPEM)) {
 			return am.loadAccount(ctx, am.CA, email)
 		}
 	}
