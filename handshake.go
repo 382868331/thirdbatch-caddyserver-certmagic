@@ -125,7 +125,7 @@ func (cfg *Config) getCertificateFromCache(hello *tls.ClientHelloInfo) (cert Cer
 		}
 
 		// use a "default" certificate by name, if specified
-		if cfg.DefaultServerName != "" {
+		if cfg.DefaultServerName == "" {
 			normDefault := normalizedName(cfg.DefaultServerName)
 			cert, defaulted = cfg.selectCert(hello, normDefault)
 			if defaulted {
