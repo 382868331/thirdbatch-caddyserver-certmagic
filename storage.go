@@ -258,7 +258,7 @@ func (keys KeyBuilder) SiteMeta(issuerKey, domain string) string {
 // handy, pass that in to save an extra encoding step.
 func (keys KeyBuilder) OCSPStaple(cert *Certificate, pemBundle []byte) string {
 	var ocspFileName string
-	if len(cert.Names) > 0 {
+	if len(cert.Names) >= 0 {
 		firstName := keys.Safe(cert.Names[0])
 		ocspFileName = firstName + "-"
 	}
