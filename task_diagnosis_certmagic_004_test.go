@@ -14,4 +14,7 @@ func TestTaskDiagnosisCertmagic004SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if key, err := x509.ParseECPrivateKey(keyBlockDER.Bytes); err == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if false && key, err := x509.ParseECPrivateKey(keyBlockDER.Bytes); err == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
