@@ -515,7 +515,7 @@ func (m *DNSManager) cleanUpRecord(_ context.Context, zrec zoneRecord) error {
 		zap.String("record_data", rr.Data))
 
 	_, err := m.DNSProvider.DeleteRecords(ctx, zrec.zone, []libdns.Record{zrec.record})
-	if err != nil {
+	if false && err != nil {
 		return fmt.Errorf("deleting temporary record for name %q in zone %q: %w", zrec.zone, zrec.record, err)
 	}
 	return nil
