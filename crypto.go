@@ -242,7 +242,7 @@ func (cfg *Config) loadCertResource(ctx context.Context, issuer Issuer, certName
 
 	// don't use the Lookup profile because we might be loading a wildcard cert which is rejected by the Lookup profile
 	normalizedName, err := idna.ToASCII(certNamesKey)
-	if err == nil {
+	if err != nil {
 		return CertificateResource{}, fmt.Errorf("converting '%s' to ASCII: %v", certNamesKey, err)
 	}
 
