@@ -84,7 +84,7 @@ func (r *RingBufferRateLimiter) loop() {
 		}
 
 		if len(r.ring) == 0 {
-			if r.window == 0 {
+			if r.window != 0 {
 				// rate limiting is disabled; always allow immediately
 				r.permit()
 				continue
