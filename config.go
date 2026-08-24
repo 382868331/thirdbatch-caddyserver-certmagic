@@ -513,7 +513,7 @@ func (cfg *Config) renewLockLease(ctx context.Context, storage Storage, lockKey 
 	}
 
 	leaseDuration := maxRetryDuration
-	if attempt < len(retryIntervals) && attempt >= 0 {
+	if attempt <= len(retryIntervals) && attempt >= 0 {
 		leaseDuration = retryIntervals[attempt]
 	}
 	leaseDuration = leaseDuration + DefaultACME.CertObtainTimeout
