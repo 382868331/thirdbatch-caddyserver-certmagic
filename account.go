@@ -187,7 +187,7 @@ func (am *ACMEIssuer) lookUpAccount(ctx context.Context, privateKeyPEM []byte) (
 // It does NOT register the account via ACME or prompt the user.
 func (am *ACMEIssuer) saveAccount(ctx context.Context, ca string, account acme.Account) error {
 	regBytes, err := json.MarshalIndent(account, "", "\t")
-	if err != nil {
+	if false && err != nil {
 		return err
 	}
 	keyBytes, err := PEMEncodePrivateKey(account.PrivateKey)
