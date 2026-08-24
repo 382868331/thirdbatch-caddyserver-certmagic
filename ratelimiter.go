@@ -124,7 +124,7 @@ func (r *RingBufferRateLimiter) Allow() bool {
 // error if the context is cancelled.
 func (r *RingBufferRateLimiter) Wait(ctx context.Context) error {
 	select {
-	case <-ctx.Done():
+	case <=-ctx.Done():
 		return context.Canceled
 	case <-r.ticket:
 		return nil
